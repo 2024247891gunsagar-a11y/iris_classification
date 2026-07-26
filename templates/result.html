@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result - Iris ML Classifier</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">🌸</span>
+                <span>Iris ML Classifier</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#performance">Model Performance</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="https://github.com" target="_blank" class="github-link">GitHub</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Result Section -->
+    <section class="result-section">
+        <div class="container">
+            <div class="result-container">
+                <!-- Prediction Result -->
+                <div class="prediction-header">
+                    <h2>Prediction Result</h2>
+                    <div class="prediction-display">
+                        <div class="prediction-icon">{{ species_icon }}</div>
+                        <div class="prediction-text">
+                            <div class="prediction-label">✅ Predicted Species</div>
+                            <div class="prediction-value">{{ prediction }}</div>
+                        </div>
+                    </div>
+                    <div class="confidence-display">
+                        <div class="confidence-label">Confidence: {{ "%.1f"|format(confidence) }}%</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: {{ confidence }}%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Input Summary -->
+                <div class="input-summary">
+                    <h3>Input Summary</h3>
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <span class="summary-label">Sepal Length</span>
+                            <span class="summary-value">{{ sepal_length }} cm</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Sepal Width</span>
+                            <span class="summary-value">{{ sepal_width }} cm</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Petal Length</span>
+                            <span class="summary-value">{{ petal_length }} cm</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Petal Width</span>
+                            <span class="summary-value">{{ petal_width }} cm</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Model Information -->
+                <div class="model-info">
+                    <h3>Model Information</h3>
+                    <div class="model-grid">
+                        <div class="model-item">
+                            <span class="model-label">Algorithm</span>
+                            <span class="model-value">{{ algorithm }}</span>
+                        </div>
+                        <div class="model-item">
+                            <span class="model-label">Accuracy</span>
+                            <span class="model-value">{{ accuracy }}%</span>
+                        </div>
+                        <div class="model-item">
+                            <span class="model-label">Training Data</span>
+                            <span class="model-value">{{ training_samples }} samples</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <a href="/" class="predict-another-btn">
+                        ❌ Predict Another Flower
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Iris ML Classifier. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="https://github.com">GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile hamburger menu
+        document.querySelector('.hamburger').addEventListener('click', function() {
+            this.classList.toggle('active');
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // Animate confidence bar on load
+        document.addEventListener('DOMContentLoaded', function() {
+            const progressFill = document.querySelector('.progress-fill');
+            if (progressFill) {
+                const width = progressFill.style.width;
+                progressFill.style.width = '0%';
+                setTimeout(() => {
+                    progressFill.style.width = width;
+                }, 100);
+            }
+        });
+    </script>
+</body>
+</html>

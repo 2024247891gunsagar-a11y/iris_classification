@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iris ML Classifier</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">🌸</span>
+                <span>Iris ML Classifier</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#performance">Model Performance</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="https://github.com" target="_blank" class="github-link">GitHub</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-text">🔬 MACHINE LEARNING</span>
+                </div>
+                <h1>Iris Species Classifier</h1>
+                <p class="hero-description">Predict the species of Iris flower based on physical measurements using a trained Machine Learning model.</p>
+                
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🎯</div>
+                        <h3>High Accuracy</h3>
+                        <p>Trained on 150+ samples</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3>Instant Prediction</h3>
+                        <p>Get results in real-time</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🤖</div>
+                        <h3>Reliable Model</h3>
+                        <p>Trained using Logistic Regression</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Predictor Section -->
+    <section id="predictor" class="predictor-section">
+        <div class="container">
+            <h2 class="section-title">Enter Flower Measurements</h2>
+            
+            {% if error %}
+            <div class="error-message">
+                {{ error }}
+            </div>
+            {% endif %}
+
+            <form action="/predict" method="POST" class="prediction-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="sepal_length">Sepal Length (cm)</label>
+                        <input type="number" step="0.1" id="sepal_length" name="sepal_length" 
+                               placeholder="e.g. 5.1" required min="0" max="10">
+                    </div>
+                    <div class="form-group">
+                        <label for="sepal_width">Sepal Width (cm)</label>
+                        <input type="number" step="0.1" id="sepal_width" name="sepal_width" 
+                               placeholder="e.g. 3.5" required min="0" max="10">
+                    </div>
+                    <div class="form-group">
+                        <label for="petal_length">Petal Length (cm)</label>
+                        <input type="number" step="0.1" id="petal_length" name="petal_length" 
+                               placeholder="e.g. 1.4" required min="0" max="10">
+                    </div>
+                    <div class="form-group">
+                        <label for="petal_width">Petal Width (cm)</label>
+                        <input type="number" step="0.1" id="petal_width" name="petal_width" 
+                               placeholder="e.g. 0.2" required min="0" max="10">
+                    </div>
+                </div>
+                <button type="submit" class="predict-btn">
+                    <span>🔮</span> Predict Species
+                </button>
+            </form>
+
+            <div class="dataset-info">
+                <div class="info-card">
+                    <span class="info-icon">📊</span>
+                    <div>
+                        <span class="info-label">Dataset:</span>
+                        <span class="info-value">Iris Dataset</span>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <span class="info-icon">📈</span>
+                    <div>
+                        <span class="info-label">Samples:</span>
+                        <span class="info-value">150</span>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <span class="info-icon">🏷️</span>
+                    <div>
+                        <span class="info-label">Classes:</span>
+                        <span class="info-value">3</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2 class="section-title">Iris ML Classifier</h2>
+            <div class="about-grid">
+                <div class="about-card">
+                    <div class="about-icon">🌺</div>
+                    <h3>3 Species</h3>
+                    <p>Iris-setosa, Iris-versicolor, Iris-virginica</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">📊</div>
+                    <h3>150 Samples</h3>
+                    <p>Well-balanced dataset for accurate predictions</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">🧠</div>
+                    <h3>ML Model</h3>
+                    <p>Trained using Logistic Regression with high accuracy</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Iris ML Classifier. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="https://github.com">GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile hamburger menu
+        document.querySelector('.hamburger').addEventListener('click', function() {
+            this.classList.toggle('active');
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.querySelector('.hamburger').classList.remove('active');
+                document.querySelector('.nav-links').classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
